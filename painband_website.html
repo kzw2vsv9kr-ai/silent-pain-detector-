@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b2b">
+<title>PainBand | Smart Pain-Monitoring Concept</title>
+<style>
+:root{
+  --navy:#071b2b;--navy2:#0c2a3d;--blue:#1b7890;--cyan:#65d7d0;
+  --mint:#b9f1e7;--ink:#102b3a;--muted:#607784;--paper:#f4f9f9;
+  --white:#fff;--line:#dce9e9;--shadow:0 18px 55px rgba(7,27,43,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(7,27,43,.94);backdrop-filter:blur(14px);color:white;border-bottom:1px solid rgba(255,255,255,.10)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}
+.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),#3989b0);display:grid;place-items:center;color:#062333;font-weight:900;font-size:21px;box-shadow:0 5px 20px #65d7d044}
+.navlinks{display:flex;align-items:center;gap:27px;font-size:13px;color:#d6e6e9}
+.navlinks a:hover{color:var(--cyan)}
+.nav-cta{background:var(--cyan);color:#062333;padding:10px 16px;border-radius:999px;font-weight:800}
+.menu{display:none;background:none;border:1px solid #ffffff44;color:white;border-radius:10px;padding:8px 12px}
+.hero{background:radial-gradient(circle at 75% 30%,#1b5267 0,transparent 33%),linear-gradient(125deg,#071b2b,#0c3044 65%,#104256);color:white;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:500px;height:500px;border:1px solid #8ce6dc22;border-radius:50%;right:-180px;top:-190px;box-shadow:0 0 0 55px #8ce6dc0b,0 0 0 110px #8ce6dc08}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;padding:88px 0 96px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px #65d7d022}
+h1{font-size:clamp(43px,6vw,68px);line-height:1.04;letter-spacing:-2.8px;margin:19px 0 20px}
+h1 span{color:var(--cyan)}
+.hero-copy{max-width:550px;color:#c8dce2;font-size:17px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;font-weight:800;font-size:14px;transition:.2s}
+.btn-primary{background:var(--cyan);color:#062333}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 25px #65d7d044}
+.btn-ghost{border:1px solid #ffffff55;color:white}
+.hero-note{font-size:11px;color:#9bb8c3;margin-top:20px}
+.device-wrap{min-height:360px;display:grid;place-items:center;position:relative}
+.orbit{position:absolute;width:360px;height:360px;border:1px solid #8de5dc35;border-radius:50%;box-shadow:0 0 0 35px #8de5dc09,0 0 0 70px #8de5dc06}
+.device{width:185px;height:285px;border-radius:62px;background:linear-gradient(135deg,#d6e5e6,#718c98 45%,#d8e8e8 70%,#617e8a);padding:16px;transform:rotate(-13deg);box-shadow:20px 35px 55px #020e1c88;position:relative;z-index:1}
+.device:before,.device:after{content:"";position:absolute;left:23px;right:23px;height:82px;background:linear-gradient(110deg,#193a4a,#34596a,#122c3c);border-radius:25px;z-index:-1}
+.device:before{top:-70px}.device:after{bottom:-70px}
+.device-screen{height:100%;border-radius:46px;background:linear-gradient(160deg,#082337,#0e5261);border:4px solid #243e4c;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;text-align:center;padding:15px;box-shadow:inset 0 0 20px #65d7d022}
+.screen-label{font-size:8px;letter-spacing:2px;color:#8de5dc}
+.screen-heart{font-size:35px;margin:9px 0 0;color:#ff8795}
+.screen-number{font-size:31px;font-weight:800;line-height:1.1}
+.screen-small{font-size:9px;color:#b6d0d7}
+.screen-line{width:85%;height:25px;margin-top:18px;border-bottom:2px solid var(--cyan);border-radius:50%;transform:skewY(-8deg);opacity:.8}
+.float-card{position:absolute;background:#ffffffed;color:var(--ink);border:1px solid #ffffffaa;border-radius:15px;padding:12px 15px;box-shadow:var(--shadow);z-index:2;font-size:11px}
+.float-card strong{display:block;font-size:14px}
+.float-one{top:46px;right:0}.float-two{bottom:45px;left:0}
+.pulse{display:inline-block;width:7px;height:7px;background:#28b89d;border-radius:50%;margin-right:5px}
+section{padding:82px 0}
+.section-head{max-width:650px;margin-bottom:38px}
+.kicker{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.13;letter-spacing:-1.3px;margin:10px 0 13px;color:var(--navy)}
+.section-head p,.muted{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-panel{background:white;border:1px solid var(--line);border-radius:25px;padding:30px;box-shadow:var(--shadow)}
+.about-panel h3{margin:0 0 9px;font-size:19px}
+.about-panel p{color:var(--muted);margin:0}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}
+.stat{background:#eff8f7;border-radius:15px;padding:17px}
+.stat b{display:block;color:var(--blue);font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;min-height:190px;transition:.2s}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature-icon{width:43px;height:43px;border-radius:14px;background:#e4f6f3;display:grid;place-items:center;font-size:20px;margin-bottom:16px}
+.feature h3{font-size:16px;margin:0 0 7px}.feature p{font-size:13px;color:var(--muted);margin:0}
+.soft{background:#eaf3f3}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;counter-reset:step}
+.step{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--blue);font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:17px}
+.step h3{font-size:16px;margin:0 0 7px}.step p{font-size:13px;color:var(--muted);margin:0}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin-top:30px}
+.flow-card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;text-align:center}
+.flow-card b{display:block;font-size:14px}.flow-card span{font-size:12px;color:var(--muted)}
+.arrow{font-size:23px;color:var(--blue)}
+.gallery-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.gallery-placeholder{min-height:260px;border-radius:22px;background:linear-gradient(135deg,#dceeed,#b9d9dd);display:grid;place-items:center;text-align:center;padding:25px;color:#31596a;border:1px dashed #7eafb2}
+.gallery-placeholder.dark{background:linear-gradient(135deg,#0b293b,#1d6070);color:#d9f5f1;border-color:#70cfc5}
+.gallery-placeholder b{display:block;font-size:17px;margin-bottom:5px}.gallery-placeholder span{font-size:12px;opacity:.8}
+.gallery-side{display:grid;gap:18px}
+.gallery-side .gallery-placeholder{min-height:121px}
+.notice{background:#fff8e9;border:1px solid #f1dfb9;color:#6d5626;padding:18px 20px;border-radius:15px;font-size:13px;margin-top:25px}
+.team{background:var(--navy);color:white}
+.team h2{color:white}.team p{color:#b7ccd3}
+.team-card{border:1px solid #ffffff22;background:#ffffff0a;border-radius:20px;padding:24px}
+.team-card b{color:var(--cyan)}
+footer{background:#04131f;color:#9ab3bd;padding:28px 0;font-size:12px}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:800px){
+ .hero-grid,.about-grid{grid-template-columns:1fr;gap:35px}
+ .hero-grid{padding:65px 0}.device-wrap{min-height:330px}
+ .feature-grid{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .navlinks{display:none;position:absolute;top:74px;left:0;right:0;background:#071b2b;padding:20px;flex-direction:column;align-items:flex-start}
+ .navlinks.open{display:flex}.menu{display:block}
+}
+@media(max-width:540px){
+ .container{width:min(100% - 30px,1120px)}
+ section{padding:62px 0}
+ .feature-grid,.steps,.gallery-grid{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}
+ .float-one{right:-3px}.float-two{left:-3px}
+ h1{letter-spacing:-1.7px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#home"><span class="logo">P</span><span>PainBand</span></a>
+  <button class="menu" id="menuBtn" aria-label="Open navigation">Menu</button>
+  <nav class="navlinks" id="navlinks">
+   <a href="#about">About</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#use">How to use</a><a href="#gallery">Gallery</a>
+   <a class="nav-cta" href="#about">Explore PainBand</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow"><span class="dot"></span> JISIF INNOVATION PROJECT</div>
+   <h1>Understanding signals.<br><span>Supporting care.</span></h1>
+   <p class="hero-copy">Meet PainBand: a wearable concept designed to track selected body signals and share useful patterns with caregivers through a connected mobile app.</p>
+   <div class="actions"><a class="btn btn-primary" href="#about">Discover PainBand</a><a class="btn btn-ghost" href="#how">See how it works</a></div>
+   <div class="hero-note">A student innovation project · Wearable technology concept</div>
+  </div>
+  <div class="device-wrap" aria-label="Illustration of a smart wristband">
+   <div class="orbit"></div>
+   <div class="float-card float-one"><span class="pulse"></span> Connected concept<strong>Bluetooth enabled</strong></div>
+   <div class="device"><div class="device-screen"><div class="screen-label">PAINBAND</div><div class="screen-heart">♡</div><div class="screen-number">72</div><div class="screen-small">HEART RATE · BPM</div><div class="screen-line"></div><div class="screen-small" style="margin-top:18px">YOUR SIGNALS, AT A GLANCE</div></div></div>
+   <div class="float-card float-two">Wearable sensors<strong>Heart rate + temperature</strong></div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container about-grid">
+  <div class="section-head">
+   <div class="kicker">01 / About the project</div>
+   <h2>What is PainBand?</h2>
+   <p>PainBand is a smart wristband concept created for the JISIF project. It is designed to collect heart-rate and skin-temperature readings, then send the information to a connected mobile application using Bluetooth.</p>
+   <p>The app is planned to display readings, keep a history, show trends, and notify a caregiver when a reading pattern may need attention.</p>
+  </div>
+  <div class="about-panel">
+   <h3>Why did we create it?</h3>
+   <p>It can be difficult for caregivers to notice changes in someone's body signals all the time. PainBand explores how wearable technology could make selected information easier to follow and discuss.</p>
+   <div class="mini-stats">
+    <div class="stat"><b>2</b><span>Body signals in the concept</span></div>
+    <div class="stat"><b>1</b><span>Connected mobile app</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="features">
+ <div class="container">
+  <div class="section-head"><div class="kicker">02 / Key features</div><h2>Designed around useful information.</h2><p>Each feature has a role in making the concept easy to wear, read, and connect.</p></div>
+  <div class="feature-grid">
+   <article class="feature"><div class="feature-icon">♡</div><h3>Heart-rate sensor</h3><p>Collects heart-rate readings that can be viewed on the wristband and in the app.</p></article>
+   <article class="feature"><div class="feature-icon">♨</div><h3>Skin-temperature sensor</h3><p>Tracks skin-temperature readings as another signal to view over time.</p></article>
+   <article class="feature"><div class="feature-icon">⌁</div><h3>Bluetooth connection</h3><p>Designed to send the collected readings from the wristband to a paired phone.</p></article>
+   <article class="feature"><div class="feature-icon">▣</div><h3>Wristband screen</h3><p>Displays selected information directly on the bracelet for quick viewing.</p></article>
+   <article class="feature"><div class="feature-icon">▤</div><h3>Mobile application</h3><p>Brings readings together in one place, with history and simple trend views.</p></article>
+   <article class="feature"><div class="feature-icon">⌁</div><h3>Pattern notifications</h3><p>Can flag unusual reading patterns so a caregiver can check the information.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="how">
+ <div class="container">
+  <div class="section-head"><div class="kicker">03 / Technology</div><h2>How does PainBand work?</h2><p>The concept follows a simple flow from sensing to sharing.</p></div>
+  <div class="steps">
+   <article class="step"><h3>Collect</h3><p>Sensors in the wristband gather heart-rate and skin-temperature readings.</p></article>
+   <article class="step"><h3>Display</h3><p>Selected readings can appear on the small screen built into the bracelet.</p></article>
+   <article class="step"><h3>Connect</h3><p>Bluetooth is designed to transfer the readings to a paired mobile phone.</p></article>
+   <article class="step"><h3>Review</h3><p>The app organizes readings into history and trends for a caregiver to review.</p></article>
+  </div>
+  <div class="flow">
+   <div class="flow-card"><b>Wristband sensors</b><span>Collect readings</span></div><div class="arrow">→</div>
+   <div class="flow-card"><b>Bluetooth</b><span>Transfers information</span></div><div class="arrow">→</div>
+   <div class="flow-card"><b>Mobile app</b><span>Displays and organizes data</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="use">
+ <div class="container">
+  <div class="section-head"><div class="kicker">04 / User guide</div><h2>How to use PainBand.</h2><p>These are the intended user steps for the project concept. Adjust them to match the final model and app prototype.</p></div>
+  <div class="steps">
+   <article class="step"><h3>Wear the band</h3><p>Place the wristband comfortably around the wrist, following the fit shown in the project demonstration.</p></article>
+   <article class="step"><h3>Turn it on</h3><p>Switch on the device so the sensors and display can start operating, if supported by the prototype.</p></article>
+   <article class="step"><h3>Connect the app</h3><p>Pair the wristband with the mobile application using its Bluetooth connection.</p></article>
+   <article class="step"><h3>Check the readings</h3><p>View the available readings and trends in the app. A caregiver can review any notification.</p></article>
+  </div>
+  <div class="notice"><strong>Important:</strong> PainBand is a student project concept, not a medical device. Heart rate and skin temperature do not directly measure pain or diagnose a condition. Any concerning symptoms should be discussed with a qualified healthcare professional.</div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="container">
+  <div class="section-head"><div class="kicker">05 / Project gallery</div><h2>See PainBand up close.</h2><p>Add your real project photos below so judges can see the design, model, and app interface.</p></div>
+  <div class="gallery-grid">
+   <div class="gallery-placeholder dark"><div><b>Your 3D model — main photo</b><span>Replace this area with a clear photo of the full wristband</span></div></div>
+   <div class="gallery-side">
+    <div class="gallery-placeholder"><div><b>Bracelet details</b><span>Add a close-up of the screen and sensors</span></div></div>
+    <div class="gallery-placeholder"><div><b>Mobile app</b><span>Add screenshots of your app design</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="team">
+ <div class="container">
+  <div class="section-head"><div class="kicker">06 / Our project</div><h2>Innovation with a purpose.</h2><p>PainBand explores how wearable technology and connected applications could help make body-signal information easier to follow.</p></div>
+  <div class="team-card"><b>JISIF Project · PainBand</b><p style="margin-bottom:0">Created by: <strong>[Add your team members' names]</strong><br>School: <strong>[Add your school name]</strong></p></div>
+ </div>
+</section>
+</main>
+<footer><div class="container footer-row"><span>© 2026 PainBand · JISIF Innovation Project</span><span>Designed to inform. Built to explore.</span></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>nav.classList.remove('open')));
+</script>
+</body>
+</html>
